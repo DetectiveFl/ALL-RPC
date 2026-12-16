@@ -1,29 +1,29 @@
 # ALL-RPC (RPC-ALL)
 
-Windows-приложение на WPF, которое отслеживает активное окно и обновляет Discord Rich Presence. Показывает название программы, заголовок окна и изображение, когда оно доступно. При закрытии окна продолжает работать в системном трее.
+A Windows WPF app that tracks the active window and updates Discord Rich Presence with the application name, window title, and an image when available. Closing the window keeps the app running in the system tray.
 
-## Сборка
+## Build
 
-Установите .NET 10 SDK для Windows. В корне репозитория выполните:
+Install the .NET 10 SDK for Windows. From the repository root, run
 
 ```powershell
 dotnet build RPC-ALL.csproj -c Release
 dotnet run --project RPC-ALL.csproj
 ```
 
-Для публикации автономного EXE под Windows x64:
+To publish a self-contained Windows x64 executable, run
 
 ```powershell
 dotnet publish RPC-ALL.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:IncludeAllContentForSelfExtract=true
 ```
 
-Результат находится в `bin/Release/net10.0-windows/win-x64/publish/`.
+The executable is in `bin/Release/net10.0-windows/win-x64/publish/`.
 
-## Использование
+## Usage
 
-1. Запустите настольный Discord и включите отображение активности.
-2. Создайте приложение в [Discord Developer Portal](https://discord.com/developers/applications).
-3. В настройках RPC-ALL укажите Application ID.
-4. Переключитесь на нужное окно. Кнопка × скрывает приложение в трей. Для выхода используйте меню иконки в трее.
+1. Start the Discord desktop app and enable activity sharing.
+2. Create an application in the [Discord Developer Portal](https://discord.com/developers/applications).
+3. Enter its Application ID in RPC-ALL settings.
+4. Switch to the desired window. Use × to hide RPC-ALL in the tray. To quit, open the tray icon menu and select Exit.
 
-Для YouTube используется превью по адресу видео, если браузер предоставляет адрес через Windows UI Automation. Для сайтов и известных программ используются иконки доменов через Google S2 Favicon. Домен передаётся Google, а URL изображения — Discord. В настройках можно отключить изображения и заголовки окон, а также указать резервный ключ изображения Discord или публичный HTTPS URL.
+YouTube thumbnails are selected from the video URL when the browser exposes it through Windows UI Automation. Websites and known applications use domain icons from Google S2 Favicon. The domain is sent to Google and the image URL to Discord. Settings let you disable images or window titles and specify a fallback Discord asset key or public HTTPS URL.
